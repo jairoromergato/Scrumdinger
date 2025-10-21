@@ -1,0 +1,733 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		381633AE2E9D57740034F48C /* TrailingIconLabelStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 381633AD2E9D57740034F48C /* TrailingIconLabelStyle.swift */; };
+		381633B02E9D5E450034F48C /* ScrumsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 381633AF2E9D5E450034F48C /* ScrumsView.swift */; };
+		384E11332EA399B100ECD442 /* DetailEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 384E11322EA399B100ECD442 /* DetailEditView.swift */; };
+		385615702E9D08CF006923AA /* DailyScrum.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3856156F2E9D08CF006923AA /* DailyScrum.swift */; };
+		385615762E9D4B38006923AA /* DailyScrum+Sample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 385615752E9D4B38006923AA /* DailyScrum+Sample.swift */; };
+		385615782E9D4C38006923AA /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 385615772E9D4C38006923AA /* CardView.swift */; };
+		388AA0C02EA78D7400EB7E0C /* ThemeKit in Frameworks */ = {isa = PBXBuildFile; productRef = 388AA0BF2EA78D7400EB7E0C /* ThemeKit */; };
+		388AA0C32EA78D9200EB7E0C /* TimerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 388AA0C22EA78D9200EB7E0C /* TimerKit */; };
+		388AA0C52EA7964B00EB7E0C /* MeetingFooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 388AA0C42EA7964B00EB7E0C /* MeetingFooterView.swift */; };
+		388AA0C72EA7AE1000EB7E0C /* NewScrumSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 388AA0C62EA7AE1000EB7E0C /* NewScrumSheet.swift */; };
+		38BDFEBB2E9BAA8600E377FF /* ScrumdingerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38BDFEBA2E9BAA8600E377FF /* ScrumdingerApp.swift */; };
+		38BDFEBD2E9BAA8600E377FF /* MeetingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38BDFEBC2E9BAA8600E377FF /* MeetingView.swift */; };
+		38BDFEC12E9BAA8800E377FF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 38BDFEC02E9BAA8800E377FF /* Assets.xcassets */; };
+		38BDFEC52E9BAA8800E377FF /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 38BDFEC42E9BAA8800E377FF /* Preview Assets.xcassets */; };
+		38BDFECF2E9BAA8900E377FF /* ScrumdingerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38BDFECE2E9BAA8900E377FF /* ScrumdingerTests.swift */; };
+		38BDFED92E9BAA8900E377FF /* ScrumdingerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38BDFED82E9BAA8900E377FF /* ScrumdingerUITests.swift */; };
+		38BDFEDB2E9BAA8900E377FF /* ScrumdingerUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38BDFEDA2E9BAA8900E377FF /* ScrumdingerUITestsLaunchTests.swift */; };
+		38CA3EAA2EA7785B0076FA14 /* MeetingHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38CA3EA92EA7785B0076FA14 /* MeetingHeaderView.swift */; };
+		38DEACD72EA7F0C3005FFDB4 /* history.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38DEACD62EA7F0C3005FFDB4 /* history.swift */; };
+		38EDBC8D2E9FF1E700895F02 /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38EDBC8C2E9FF1E700895F02 /* DetailView.swift */; };
+		38FD28AD2EA686C8004678E0 /* ThemeViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38FD28AC2EA686C8004678E0 /* ThemeViews.swift */; };
+		38FD28AF2EA68A4B004678E0 /* ThemePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38FD28AE2EA68A4B004678E0 /* ThemePicker.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		38BDFECB2E9BAA8900E377FF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 38BDFEAF2E9BAA8600E377FF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 38BDFEB62E9BAA8600E377FF;
+			remoteInfo = Scrumdinger;
+		};
+		38BDFED52E9BAA8900E377FF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 38BDFEAF2E9BAA8600E377FF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 38BDFEB62E9BAA8600E377FF;
+			remoteInfo = Scrumdinger;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		381633AD2E9D57740034F48C /* TrailingIconLabelStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailingIconLabelStyle.swift; sourceTree = "<group>"; };
+		381633AF2E9D5E450034F48C /* ScrumsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrumsView.swift; sourceTree = "<group>"; };
+		384E11322EA399B100ECD442 /* DetailEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailEditView.swift; sourceTree = "<group>"; };
+		3856156F2E9D08CF006923AA /* DailyScrum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyScrum.swift; sourceTree = "<group>"; };
+		385615752E9D4B38006923AA /* DailyScrum+Sample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DailyScrum+Sample.swift"; sourceTree = "<group>"; };
+		385615772E9D4C38006923AA /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
+		388AA0C42EA7964B00EB7E0C /* MeetingFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingFooterView.swift; sourceTree = "<group>"; };
+		388AA0C62EA7AE1000EB7E0C /* NewScrumSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewScrumSheet.swift; sourceTree = "<group>"; };
+		38BDFEB72E9BAA8600E377FF /* Scrumdinger.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Scrumdinger.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		38BDFEBA2E9BAA8600E377FF /* ScrumdingerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrumdingerApp.swift; sourceTree = "<group>"; };
+		38BDFEBC2E9BAA8600E377FF /* MeetingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingView.swift; sourceTree = "<group>"; };
+		38BDFEC02E9BAA8800E377FF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		38BDFEC42E9BAA8800E377FF /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		38BDFECA2E9BAA8900E377FF /* ScrumdingerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ScrumdingerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		38BDFECE2E9BAA8900E377FF /* ScrumdingerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrumdingerTests.swift; sourceTree = "<group>"; };
+		38BDFED42E9BAA8900E377FF /* ScrumdingerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ScrumdingerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		38BDFED82E9BAA8900E377FF /* ScrumdingerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrumdingerUITests.swift; sourceTree = "<group>"; };
+		38BDFEDA2E9BAA8900E377FF /* ScrumdingerUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrumdingerUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		38CA3EA92EA7785B0076FA14 /* MeetingHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingHeaderView.swift; sourceTree = "<group>"; };
+		38DEACD62EA7F0C3005FFDB4 /* history.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = history.swift; sourceTree = "<group>"; };
+		38EDBC8C2E9FF1E700895F02 /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
+		38FD28AC2EA686C8004678E0 /* ThemeViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeViews.swift; sourceTree = "<group>"; };
+		38FD28AE2EA68A4B004678E0 /* ThemePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemePicker.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		38BDFEB42E9BAA8600E377FF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				388AA0C02EA78D7400EB7E0C /* ThemeKit in Frameworks */,
+				388AA0C32EA78D9200EB7E0C /* TimerKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		38BDFEC72E9BAA8900E377FF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		38BDFED12E9BAA8900E377FF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3856156C2E9D0832006923AA /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				3856156F2E9D08CF006923AA /* DailyScrum.swift */,
+				38DEACD62EA7F0C3005FFDB4 /* history.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		385615722E9D4935006923AA /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		38BDFEAE2E9BAA8600E377FF = {
+			isa = PBXGroup;
+			children = (
+				38BDFEBA2E9BAA8600E377FF /* ScrumdingerApp.swift */,
+				38BDFEB92E9BAA8600E377FF /* Scrumdinger */,
+				3856156C2E9D0832006923AA /* Models */,
+				38BDFECD2E9BAA8900E377FF /* ScrumdingerTests */,
+				38BDFED72E9BAA8900E377FF /* ScrumdingerUITests */,
+				38BDFEB82E9BAA8600E377FF /* Products */,
+				385615722E9D4935006923AA /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		38BDFEB82E9BAA8600E377FF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				38BDFEB72E9BAA8600E377FF /* Scrumdinger.app */,
+				38BDFECA2E9BAA8900E377FF /* ScrumdingerTests.xctest */,
+				38BDFED42E9BAA8900E377FF /* ScrumdingerUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		38BDFEB92E9BAA8600E377FF /* Scrumdinger */ = {
+			isa = PBXGroup;
+			children = (
+				38FD28AB2EA6853B004678E0 /* Views */,
+				38BDFEC32E9BAA8800E377FF /* Preview Content */,
+				38BDFEC02E9BAA8800E377FF /* Assets.xcassets */,
+			);
+			path = Scrumdinger;
+			sourceTree = "<group>";
+		};
+		38BDFEC32E9BAA8800E377FF /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				38BDFEC42E9BAA8800E377FF /* Preview Assets.xcassets */,
+				385615752E9D4B38006923AA /* DailyScrum+Sample.swift */,
+				381633AD2E9D57740034F48C /* TrailingIconLabelStyle.swift */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		38BDFECD2E9BAA8900E377FF /* ScrumdingerTests */ = {
+			isa = PBXGroup;
+			children = (
+				38BDFECE2E9BAA8900E377FF /* ScrumdingerTests.swift */,
+			);
+			path = ScrumdingerTests;
+			sourceTree = "<group>";
+		};
+		38BDFED72E9BAA8900E377FF /* ScrumdingerUITests */ = {
+			isa = PBXGroup;
+			children = (
+				38BDFED82E9BAA8900E377FF /* ScrumdingerUITests.swift */,
+				38BDFEDA2E9BAA8900E377FF /* ScrumdingerUITestsLaunchTests.swift */,
+			);
+			path = ScrumdingerUITests;
+			sourceTree = "<group>";
+		};
+		38FD28AB2EA6853B004678E0 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				38EDBC8C2E9FF1E700895F02 /* DetailView.swift */,
+				381633AF2E9D5E450034F48C /* ScrumsView.swift */,
+				385615772E9D4C38006923AA /* CardView.swift */,
+				384E11322EA399B100ECD442 /* DetailEditView.swift */,
+				38BDFEBC2E9BAA8600E377FF /* MeetingView.swift */,
+				38FD28AC2EA686C8004678E0 /* ThemeViews.swift */,
+				38FD28AE2EA68A4B004678E0 /* ThemePicker.swift */,
+				38CA3EA92EA7785B0076FA14 /* MeetingHeaderView.swift */,
+				388AA0C42EA7964B00EB7E0C /* MeetingFooterView.swift */,
+				388AA0C62EA7AE1000EB7E0C /* NewScrumSheet.swift */,
+			);
+			name = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		38BDFEB62E9BAA8600E377FF /* Scrumdinger */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 38BDFEDE2E9BAA8900E377FF /* Build configuration list for PBXNativeTarget "Scrumdinger" */;
+			buildPhases = (
+				38BDFEB32E9BAA8600E377FF /* Sources */,
+				38BDFEB42E9BAA8600E377FF /* Frameworks */,
+				38BDFEB52E9BAA8600E377FF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Scrumdinger;
+			packageProductDependencies = (
+				388AA0BF2EA78D7400EB7E0C /* ThemeKit */,
+				388AA0C22EA78D9200EB7E0C /* TimerKit */,
+			);
+			productName = Scrumdinger;
+			productReference = 38BDFEB72E9BAA8600E377FF /* Scrumdinger.app */;
+			productType = "com.apple.product-type.application";
+		};
+		38BDFEC92E9BAA8900E377FF /* ScrumdingerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 38BDFEE12E9BAA8900E377FF /* Build configuration list for PBXNativeTarget "ScrumdingerTests" */;
+			buildPhases = (
+				38BDFEC62E9BAA8900E377FF /* Sources */,
+				38BDFEC72E9BAA8900E377FF /* Frameworks */,
+				38BDFEC82E9BAA8900E377FF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				38BDFECC2E9BAA8900E377FF /* PBXTargetDependency */,
+			);
+			name = ScrumdingerTests;
+			productName = ScrumdingerTests;
+			productReference = 38BDFECA2E9BAA8900E377FF /* ScrumdingerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		38BDFED32E9BAA8900E377FF /* ScrumdingerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 38BDFEE42E9BAA8900E377FF /* Build configuration list for PBXNativeTarget "ScrumdingerUITests" */;
+			buildPhases = (
+				38BDFED02E9BAA8900E377FF /* Sources */,
+				38BDFED12E9BAA8900E377FF /* Frameworks */,
+				38BDFED22E9BAA8900E377FF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				38BDFED62E9BAA8900E377FF /* PBXTargetDependency */,
+			);
+			name = ScrumdingerUITests;
+			productName = ScrumdingerUITests;
+			productReference = 38BDFED42E9BAA8900E377FF /* ScrumdingerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		38BDFEAF2E9BAA8600E377FF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1520;
+				LastUpgradeCheck = 1520;
+				TargetAttributes = {
+					38BDFEB62E9BAA8600E377FF = {
+						CreatedOnToolsVersion = 15.2;
+					};
+					38BDFEC92E9BAA8900E377FF = {
+						CreatedOnToolsVersion = 15.2;
+						TestTargetID = 38BDFEB62E9BAA8600E377FF;
+					};
+					38BDFED32E9BAA8900E377FF = {
+						CreatedOnToolsVersion = 15.2;
+						TestTargetID = 38BDFEB62E9BAA8600E377FF;
+					};
+				};
+			};
+			buildConfigurationList = 38BDFEB22E9BAA8600E377FF /* Build configuration list for PBXProject "Scrumdinger" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 38BDFEAE2E9BAA8600E377FF;
+			packageReferences = (
+				388AA0BE2EA78D7400EB7E0C /* XCLocalSwiftPackageReference "ThemeKit" */,
+				388AA0C12EA78D9200EB7E0C /* XCLocalSwiftPackageReference "TimerKit" */,
+			);
+			productRefGroup = 38BDFEB82E9BAA8600E377FF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				38BDFEB62E9BAA8600E377FF /* Scrumdinger */,
+				38BDFEC92E9BAA8900E377FF /* ScrumdingerTests */,
+				38BDFED32E9BAA8900E377FF /* ScrumdingerUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		38BDFEB52E9BAA8600E377FF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				38BDFEC52E9BAA8800E377FF /* Preview Assets.xcassets in Resources */,
+				38BDFEC12E9BAA8800E377FF /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		38BDFEC82E9BAA8900E377FF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		38BDFED22E9BAA8900E377FF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		38BDFEB32E9BAA8600E377FF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				38FD28AF2EA68A4B004678E0 /* ThemePicker.swift in Sources */,
+				385615762E9D4B38006923AA /* DailyScrum+Sample.swift in Sources */,
+				38EDBC8D2E9FF1E700895F02 /* DetailView.swift in Sources */,
+				38CA3EAA2EA7785B0076FA14 /* MeetingHeaderView.swift in Sources */,
+				388AA0C52EA7964B00EB7E0C /* MeetingFooterView.swift in Sources */,
+				384E11332EA399B100ECD442 /* DetailEditView.swift in Sources */,
+				381633B02E9D5E450034F48C /* ScrumsView.swift in Sources */,
+				381633AE2E9D57740034F48C /* TrailingIconLabelStyle.swift in Sources */,
+				385615702E9D08CF006923AA /* DailyScrum.swift in Sources */,
+				38FD28AD2EA686C8004678E0 /* ThemeViews.swift in Sources */,
+				38DEACD72EA7F0C3005FFDB4 /* history.swift in Sources */,
+				38BDFEBD2E9BAA8600E377FF /* MeetingView.swift in Sources */,
+				38BDFEBB2E9BAA8600E377FF /* ScrumdingerApp.swift in Sources */,
+				385615782E9D4C38006923AA /* CardView.swift in Sources */,
+				388AA0C72EA7AE1000EB7E0C /* NewScrumSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		38BDFEC62E9BAA8900E377FF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				38BDFECF2E9BAA8900E377FF /* ScrumdingerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		38BDFED02E9BAA8900E377FF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				38BDFEDB2E9BAA8900E377FF /* ScrumdingerUITestsLaunchTests.swift in Sources */,
+				38BDFED92E9BAA8900E377FF /* ScrumdingerUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		38BDFECC2E9BAA8900E377FF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 38BDFEB62E9BAA8600E377FF /* Scrumdinger */;
+			targetProxy = 38BDFECB2E9BAA8900E377FF /* PBXContainerItemProxy */;
+		};
+		38BDFED62E9BAA8900E377FF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 38BDFEB62E9BAA8600E377FF /* Scrumdinger */;
+			targetProxy = 38BDFED52E9BAA8900E377FF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		38BDFEDC2E9BAA8900E377FF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.5;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		38BDFEDD2E9BAA8900E377FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.5;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		38BDFEDF2E9BAA8900E377FF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Scrumdinger/Scrumdinger.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Scrumdinger/Preview Content\"";
+				DEVELOPMENT_TEAM = ZFXNNPT2T5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
+				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Scrumdinger.Scrumdinger;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		38BDFEE02E9BAA8900E377FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Scrumdinger/Scrumdinger.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Scrumdinger/Preview Content\"";
+				DEVELOPMENT_TEAM = ZFXNNPT2T5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Scrumdinger.Scrumdinger;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		38BDFEE22E9BAA8900E377FF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZFXNNPT2T5;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				MACOSX_DEPLOYMENT_TARGET = 13.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Scrumdinger.ScrumdingerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Scrumdinger.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Scrumdinger";
+			};
+			name = Debug;
+		};
+		38BDFEE32E9BAA8900E377FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZFXNNPT2T5;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				MACOSX_DEPLOYMENT_TARGET = 13.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Scrumdinger.ScrumdingerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Scrumdinger.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Scrumdinger";
+			};
+			name = Release;
+		};
+		38BDFEE52E9BAA8900E377FF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZFXNNPT2T5;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				MACOSX_DEPLOYMENT_TARGET = 13.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Scrumdinger.ScrumdingerUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Scrumdinger;
+			};
+			name = Debug;
+		};
+		38BDFEE62E9BAA8900E377FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZFXNNPT2T5;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				MACOSX_DEPLOYMENT_TARGET = 13.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Scrumdinger.ScrumdingerUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Scrumdinger;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		38BDFEB22E9BAA8600E377FF /* Build configuration list for PBXProject "Scrumdinger" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				38BDFEDC2E9BAA8900E377FF /* Debug */,
+				38BDFEDD2E9BAA8900E377FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		38BDFEDE2E9BAA8900E377FF /* Build configuration list for PBXNativeTarget "Scrumdinger" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				38BDFEDF2E9BAA8900E377FF /* Debug */,
+				38BDFEE02E9BAA8900E377FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		38BDFEE12E9BAA8900E377FF /* Build configuration list for PBXNativeTarget "ScrumdingerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				38BDFEE22E9BAA8900E377FF /* Debug */,
+				38BDFEE32E9BAA8900E377FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		38BDFEE42E9BAA8900E377FF /* Build configuration list for PBXNativeTarget "ScrumdingerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				38BDFEE52E9BAA8900E377FF /* Debug */,
+				38BDFEE62E9BAA8900E377FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		388AA0BE2EA78D7400EB7E0C /* XCLocalSwiftPackageReference "ThemeKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ThemeKit;
+		};
+		388AA0C12EA78D9200EB7E0C /* XCLocalSwiftPackageReference "TimerKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = TimerKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		388AA0BF2EA78D7400EB7E0C /* ThemeKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ThemeKit;
+		};
+		388AA0C22EA78D9200EB7E0C /* TimerKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TimerKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 38BDFEAF2E9BAA8600E377FF /* Project object */;
+}

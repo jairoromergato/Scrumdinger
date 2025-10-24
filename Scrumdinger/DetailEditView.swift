@@ -1,19 +1,47 @@
 import SwiftUI
-
+import ThemeKit
 
 struct DetailEditView: View {
-    @Binding var scrum: DailyScrum
-    let saveEdits: (DailyScrum) -> Void
-    @State private var attendeesName = ""
+    let scrum: DailyScrum
+    
+    @State private var attendeeName = ""
+    @State private var title: String
+    @State private var lengthInMinutesAsDouble: Double
+    private var attendees: [Attendee]{
+        scrum.attendees
+    }
+    @State private var theme: Theme
+    
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
+    
+    
+    private let isCreatingScrum: Bool
 
+
+    init(scrum: DailyScrum?) {
+        let scrumToEdit: DailyScrum
+        if let scrum {
+            scrumToEdit = scrum
+            isCreatingScrum = false
+        } else {
+            scrumToEdit = DailyScrum(title: "", attendees: [], lengthInMinutes: 5, theme: .sky)
+            isCreatingScrum = true
+        }
+
+        
+        self.scrum = scrumToEdit
+        self._title = State(initialValue: scrumToEdit.title)
+        self._lengthInMinutesAsDouble = State(initialValue: scrumToEdit.lengthInMinutesAsDouble)
+        self._theme = State(initialValue: scrumToEdit.theme)
+    }
     
     var body: some View {
         Form {
             Section(header: Text("Meeting Info")) {
-                TextField("Title", text: $scrum.title)
+                TextField("Title", text: $title)
                 HStack {
-                    Slider(value: $scrum.lengInMinuteAsDouble, in: 5...50, step: 1) {
+                    Slider(value: $lengthInMinutesAsDouble, in: 5...50, step: 1) {
                         Text ("Length")
                             .accessibilityValue("\(scrum.lengthInMinutes) minutes")
                     }
@@ -21,10 +49,10 @@ struct DetailEditView: View {
                     Text("\(scrum.lengthInMinutes) minute")
                         .accessibilityHidden(true)
                 }
-                ThemePicker(selection: $scrum.theme)
+                ThemePicker(selection: $theme)
             }
             Section(header: Text ("Attendees")) {
-                ForEach(scrum.attendees) { attendees in
+                ForEach(scrum.attendees, id: \.id) { attendees in
                     Text( attendees.name)
                 }
                 .onDelete { indices in
@@ -32,21 +60,20 @@ struct DetailEditView: View {
                     
                 }
                 HStack {
-                    TextField ("New Attendees", text: $attendeesName)
+                    TextField ("New Attendees", text: $attendeeName)
                     Button(
                         action: {
-                            withAnimation {
-                                let attendee = Attendee(name: attendeesName)
+                                let attendee = Attendee(name: attendeeName)
+                            context.insert(attendee)
                                 scrum.attendees.append(attendee)
-                                attendeesName = ""
-                            }
+                                attendeeName = ""
                         }
                     ) {
                         Image(systemName: "plus.circle.fill")
                             .accessibilityLabel("add Attendees")
                     }
-                    .disabled(attendeesName.isEmpty)
-                    .animation(.spring, value: attendeesName.isEmpty)
+                    .disabled(attendeeName.isEmpty)
+                    .animation(.spring, value: attendeeName.isEmpty)
                 }
             }
         }
@@ -58,18 +85,31 @@ struct DetailEditView: View {
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Done") {
-                    saveEdits(scrum)
+                    saveEdits()
                     dismiss()
                 }
             }
         }
     }
+    
+    private func saveEdits() {
+        scrum.title = title
+        scrum.lengthInMinutesAsDouble = lengthInMinutesAsDouble
+        scrum.attendees = attendees
+        scrum.theme = theme
+
+
+        if isCreatingScrum {
+            context.insert(scrum)
+        }
+
+
+        try? context.save()
+    }
 }
 
 
 #Preview {
-    DetailEditView(
-        scrum: .constant(DailyScrum.sampleData[0]),
-        saveEdits: { _ in }
-    )
+    DetailEditView(scrum: DailyScrum.sampleData[0])
+        .prepareForPreviews()
 }

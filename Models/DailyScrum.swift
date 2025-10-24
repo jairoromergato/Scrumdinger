@@ -11,7 +11,7 @@ import SwiftData
     @Relationship(deleteRule: .cascade, inverse: \Attendee.scrum)
     var attendees: [Attendee]
     var lengthInMinutes: Int
-    var lengInMinuteAsDouble: Double {
+    var lengthInMinutesAsDouble: Double {
         get {
             Double(lengthInMinutes)
         }

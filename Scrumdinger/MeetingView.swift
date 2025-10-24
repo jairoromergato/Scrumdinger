@@ -4,7 +4,7 @@ import AVFoundation
 @MainActor
 
 struct MeetingView: View {
-    @Binding var scrum: DailyScrum
+    let scrum: DailyScrum
     @State var scrumTimer = ScrumTimer()
     
     private let player = AVPlayer.dingPlayer()
@@ -50,5 +50,5 @@ struct MeetingView: View {
 }
 
 #Preview {
-    MeetingView(scrum: .constant(DailyScrum.sampleData[0]))
+    MeetingView(scrum: DailyScrum.sampleData[0])
 }

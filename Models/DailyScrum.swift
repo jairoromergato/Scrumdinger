@@ -1,11 +1,14 @@
 import Foundation
 import ThemeKit
+import SwiftData
 
-struct DailyScrum: Identifiable {
+@Model class DailyScrum: Identifiable {
     var id: UUID
     var theme: Theme
+    @Relationship(deleteRule: .cascade, inverse: \History.scrum)
     var history: [History] = []
     var title: String
+    @Relationship(deleteRule: .cascade, inverse: \Attendee.scrum)
     var attendees: [Attendee]
     var lengthInMinutes: Int
     var lengInMinuteAsDouble: Double {
@@ -24,18 +27,6 @@ struct DailyScrum: Identifiable {
         self.theme = theme
     }
     
-}
-
-extension DailyScrum {
-    struct Attendee: Identifiable {
-        let id: UUID
-        var name: String
-        
-        init(id: UUID = UUID(), name: String) {
-            self.id = id
-            self.name = name
-        }
-    }
     static var emptyScrum: DailyScrum {
         DailyScrum(title: "", attendees: [], lengthInMinutes: 5, theme: .sky)
     }

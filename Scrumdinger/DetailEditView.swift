@@ -36,7 +36,7 @@ struct DetailEditView: View {
                     Button(
                         action: {
                             withAnimation {
-                                let attendee = DailyScrum.Attendee(name: attendeesName)
+                                let attendee = Attendee(name: attendeesName)
                                 scrum.attendees.append(attendee)
                                 attendeesName = ""
                             }

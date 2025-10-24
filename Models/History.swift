@@ -1,14 +1,17 @@
 import Foundation
+import SwiftData
 
-struct History: Identifiable {
+@Model
+class History: Identifiable {
     var id: UUID
     var date: Date
-    var attendees: [DailyScrum.Attendee]
+    var attendees: [Attendee]
+    var scrum: DailyScrum?
     
     init(
         id: UUID = UUID(),
         date: Date = Date(),
-        attendees: [DailyScrum.Attendee]
+        attendees: [Attendee]
     ) {
         self.id = id
         self.date = date

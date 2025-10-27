@@ -2,7 +2,7 @@ import Foundation
 import ThemeKit
 import SwiftData
 
-@Model class DailyScrum: Identifiable {
+@Model class DailyScrum {
     var id: UUID
     var theme: Theme
     @Relationship(deleteRule: .cascade, inverse: \History.scrum)

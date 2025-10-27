@@ -15,6 +15,9 @@
 		385615702E9D08CF006923AA /* DailyScrum.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3856156F2E9D08CF006923AA /* DailyScrum.swift */; };
 		385615762E9D4B38006923AA /* DailyScrum+Sample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 385615752E9D4B38006923AA /* DailyScrum+Sample.swift */; };
 		385615782E9D4C38006923AA /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 385615772E9D4C38006923AA /* CardView.swift */; };
+		3880E66D2EAF9C430023F8F9 /* ErrorWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3880E66C2EAF9C430023F8F9 /* ErrorWrapper.swift */; };
+		3880E6712EAFB25A0023F8F9 /* ErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3880E6702EAFB25A0023F8F9 /* ErrorView.swift */; };
+		3880E6722EAFC2EE0023F8F9 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38DEACD62EA7F0C3005FFDB4 /* History.swift */; };
 		388AA0C02EA78D7400EB7E0C /* ThemeKit in Frameworks */ = {isa = PBXBuildFile; productRef = 388AA0BF2EA78D7400EB7E0C /* ThemeKit */; };
 		388AA0C32EA78D9200EB7E0C /* TimerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 388AA0C22EA78D9200EB7E0C /* TimerKit */; };
 		388AA0C52EA7964B00EB7E0C /* MeetingFooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 388AA0C42EA7964B00EB7E0C /* MeetingFooterView.swift */; };
@@ -27,7 +30,6 @@
 		38BDFED92E9BAA8900E377FF /* ScrumdingerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38BDFED82E9BAA8900E377FF /* ScrumdingerUITests.swift */; };
 		38BDFEDB2E9BAA8900E377FF /* ScrumdingerUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38BDFEDA2E9BAA8900E377FF /* ScrumdingerUITestsLaunchTests.swift */; };
 		38CA3EAA2EA7785B0076FA14 /* MeetingHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38CA3EA92EA7785B0076FA14 /* MeetingHeaderView.swift */; };
-		38DEACD72EA7F0C3005FFDB4 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38DEACD62EA7F0C3005FFDB4 /* History.swift */; };
 		38EDBC8D2E9FF1E700895F02 /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38EDBC8C2E9FF1E700895F02 /* DetailView.swift */; };
 		38FD28AD2EA686C8004678E0 /* ThemeViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38FD28AC2EA686C8004678E0 /* ThemeViews.swift */; };
 		38FD28AF2EA68A4B004678E0 /* ThemePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38FD28AE2EA68A4B004678E0 /* ThemePicker.swift */; };
@@ -59,6 +61,8 @@
 		3856156F2E9D08CF006923AA /* DailyScrum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyScrum.swift; sourceTree = "<group>"; };
 		385615752E9D4B38006923AA /* DailyScrum+Sample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DailyScrum+Sample.swift"; sourceTree = "<group>"; };
 		385615772E9D4C38006923AA /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
+		3880E66C2EAF9C430023F8F9 /* ErrorWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorWrapper.swift; sourceTree = "<group>"; };
+		3880E6702EAFB25A0023F8F9 /* ErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorView.swift; sourceTree = "<group>"; };
 		388AA0C42EA7964B00EB7E0C /* MeetingFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingFooterView.swift; sourceTree = "<group>"; };
 		388AA0C62EA7AE1000EB7E0C /* NewScrumSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewScrumSheet.swift; sourceTree = "<group>"; };
 		38BDFEB72E9BAA8600E377FF /* Scrumdinger.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Scrumdinger.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -111,6 +115,7 @@
 				3856156F2E9D08CF006923AA /* DailyScrum.swift */,
 				38DEACD62EA7F0C3005FFDB4 /* History.swift */,
 				3847BCA32EAB75F8000378AA /* Attendee.swift */,
+				3880E66C2EAF9C430023F8F9 /* ErrorWrapper.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -196,6 +201,7 @@
 				38CA3EA92EA7785B0076FA14 /* MeetingHeaderView.swift */,
 				388AA0C42EA7964B00EB7E0C /* MeetingFooterView.swift */,
 				388AA0C62EA7AE1000EB7E0C /* NewScrumSheet.swift */,
+				3880E6702EAFB25A0023F8F9 /* ErrorView.swift */,
 			);
 			name = Views;
 			sourceTree = "<group>";
@@ -340,6 +346,8 @@
 			files = (
 				38FD28AF2EA68A4B004678E0 /* ThemePicker.swift in Sources */,
 				385615762E9D4B38006923AA /* DailyScrum+Sample.swift in Sources */,
+				3880E6722EAFC2EE0023F8F9 /* History.swift in Sources */,
+				3880E6712EAFB25A0023F8F9 /* ErrorView.swift in Sources */,
 				38EDBC8D2E9FF1E700895F02 /* DetailView.swift in Sources */,
 				38CA3EAA2EA7785B0076FA14 /* MeetingHeaderView.swift in Sources */,
 				388AA0C52EA7964B00EB7E0C /* MeetingFooterView.swift in Sources */,
@@ -350,7 +358,7 @@
 				381633AE2E9D57740034F48C /* TrailingIconLabelStyle.swift in Sources */,
 				385615702E9D08CF006923AA /* DailyScrum.swift in Sources */,
 				38FD28AD2EA686C8004678E0 /* ThemeViews.swift in Sources */,
-				38DEACD72EA7F0C3005FFDB4 /* History.swift in Sources */,
+				3880E66D2EAF9C430023F8F9 /* ErrorWrapper.swift in Sources */,
 				38BDFEBD2E9BAA8600E377FF /* MeetingView.swift in Sources */,
 				38BDFEBB2E9BAA8600E377FF /* ScrumdingerApp.swift in Sources */,
 				385615782E9D4C38006923AA /* CardView.swift in Sources */,

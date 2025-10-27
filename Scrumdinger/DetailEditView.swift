@@ -1,115 +1,130 @@
 import SwiftUI
+import SwiftData
 import ThemeKit
 
 struct DetailEditView: View {
-    let scrum: DailyScrum
-    
-    @State private var attendeeName = ""
-    @State private var title: String
-    @State private var lengthInMinutesAsDouble: Double
-    private var attendees: [Attendee]{
-        scrum.attendees
-    }
-    @State private var theme: Theme
+    // ENTRA opcional; no forces crear aquí
+    let scrum: DailyScrum?
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     
+    // Estado editable “suave”, independiente del modelo
+    @State private var attendeeName = ""
+    @State private var title: String
+    @State private var lengthInMinutesAsDouble: Double
+    @State private var theme: Theme
     
+    // Referencia al modelo “real” una vez hay contexto
+    @State private var scrumRef: DailyScrum?
     private let isCreatingScrum: Bool
-
-
+    
     init(scrum: DailyScrum?) {
-        let scrumToEdit: DailyScrum
-        if let scrum {
-            scrumToEdit = scrum
-            isCreatingScrum = false
-        } else {
-            scrumToEdit = DailyScrum(title: "", attendees: [], lengthInMinutes: 5, theme: .sky)
-            isCreatingScrum = true
-        }
-
+        self.scrum = scrum
+        self.isCreatingScrum = (scrum == nil)
         
-        self.scrum = scrumToEdit
-        self._title = State(initialValue: scrumToEdit.title)
-        self._lengthInMinutesAsDouble = State(initialValue: scrumToEdit.lengthInMinutesAsDouble)
-        self._theme = State(initialValue: scrumToEdit.theme)
+        // Carga valores iniciales desde el opcional si existe
+        _title = State(initialValue: scrum?.title ?? "")
+        _lengthInMinutesAsDouble = State(initialValue: scrum?.lengthInMinutesAsDouble ?? 5)
+        _theme = State(initialValue: scrum?.theme ?? .sky)
     }
     
     var body: some View {
         Form {
-            Section(header: Text("Meeting Info")) {
+            Section("Información de reunion") {
                 TextField("Title", text: $title)
                 HStack {
-                    Slider(value: $lengthInMinutesAsDouble, in: 5...50, step: 1) {
-                        Text ("Length")
-                            .accessibilityValue("\(scrum.lengthInMinutes) minutes")
-                    }
+                    Slider(value: $lengthInMinutesAsDouble, in: 5...50, step: 1) { Text("Length") }
+                        .accessibilityValue("\(Int(lengthInMinutesAsDouble)) minutes")
                     Spacer()
-                    Text("\(scrum.lengthInMinutes) minute")
+                    Text("\(Int(lengthInMinutesAsDouble)) minutes")
                         .accessibilityHidden(true)
                 }
                 ThemePicker(selection: $theme)
             }
-            Section(header: Text ("Attendees")) {
-                ForEach(scrum.attendees, id: \.id) { attendees in
-                    Text( attendees.name)
-                }
-                .onDelete { indices in
-                    scrum.attendees.remove(atOffsets: indices)
-                    
-                }
-                HStack {
-                    TextField ("New Attendees", text: $attendeeName)
-                    Button(
-                        action: {
-                                let attendee = Attendee(name: attendeeName)
-                            context.insert(attendee)
-                                scrum.attendees.append(attendee)
-                                attendeeName = ""
-                        }
-                    ) {
-                        Image(systemName: "plus.circle.fill")
-                            .accessibilityLabel("add Attendees")
+            
+            Section("Asistentes") {
+                if let scrumRef {
+                    ForEach(scrumRef.attendees, id: \.id) { person in
+                        Text(person.name)
                     }
-                    .disabled(attendeeName.isEmpty)
-                    .animation(.spring, value: attendeeName.isEmpty)
+                    .onDelete { indices in
+                        for i in indices {
+                            let p = scrumRef.attendees[i]
+                            context.delete(p)
+                        }
+                        scrumRef.attendees.remove(atOffsets: indices)
+                    }
+                    
+                    HStack {
+                        TextField("Nuevo asistente", text: $attendeeName)
+                        Button {
+                            guard !attendeeName.isEmpty else { return }
+                            let person = Attendee(name: attendeeName)
+                            scrumRef.attendees.append(person) // insertar en la relación basta
+                            attendeeName = ""
+                        } label: {
+                            Image(systemName: "plus.circle.fill")
+                                .accessibilityLabel("Agregar asistentes")
+                        }
+                        .disabled(attendeeName.isEmpty)
+                        .animation(.spring, value: attendeeName.isEmpty)
+                    }
+                } else {
+                    // Mientras se crea el modelo
+                    Text("Preparando datos…")
+                        .foregroundStyle(.secondary)
                 }
+            }
+        }
+        .task {
+            // Aquí SÍ hay modelContext. Crea si venías en “crear nuevo”.
+            if isCreatingScrum, scrumRef == nil {
+                let new = DailyScrum(title: title,
+                                     attendees: [],
+                                     lengthInMinutes: Int(lengthInMinutesAsDouble),
+                                     theme: theme)
+                context.insert(new)
+                scrumRef = new
+            } else if scrumRef == nil {
+                // caso edición: fija la referencia al existente
+                scrumRef = scrum
             }
         }
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel") {
-                    dismiss()
-                }
+                Button("Cancelar") { dismiss() }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button("Done") {
+                Button("Guardar") {
                     saveEdits()
                     dismiss()
                 }
+                .disabled( scrumRef == nil)
             }
         }
     }
     
     private func saveEdits() {
-        scrum.title = title
-        scrum.lengthInMinutesAsDouble = lengthInMinutesAsDouble
-        scrum.attendees = attendees
-        scrum.theme = theme
-
-
-        if isCreatingScrum {
-            context.insert(scrum)
+        guard let scrumRef else { return }
+        let id = scrumRef.id 
+        scrumRef.title = title
+        scrumRef.lengthInMinutesAsDouble = lengthInMinutesAsDouble
+        scrumRef.theme = theme
+        do {
+            try context.save()
+            
+        } catch {
+            assertionFailure("Error guardando: \(error)")
         }
-
-
-        try? context.save()
     }
 }
-
-
-#Preview {
-    DetailEditView(scrum: DailyScrum.sampleData[0])
+struct DetailEditView_Previews: PreviewProvider {
+    static var previews: some View {
+        NavigationStack {
+            // Crear/editar nuevo: pásalo como nil y la vista lo crea en .task
+            DetailEditView(scrum: nil)
+        }
         .prepareForPreviews()
+    }
 }

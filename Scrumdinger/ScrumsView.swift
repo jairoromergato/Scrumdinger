@@ -7,7 +7,7 @@ struct ScrumsView: View {
     
     var body: some View {
         NavigationStack {
-            List(scrums) { scrum in
+            List(scrums, id: \.id) { scrum in
                 NavigationLink(destination: DetailView(scrum: scrum)) {
                     CardView(scrum: scrum)
                 }

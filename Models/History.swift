@@ -1,8 +1,8 @@
 import Foundation
 import SwiftData
 
-@Model
-class History: Identifiable {
+
+@Model class History {
     var id: UUID
     var date: Date
     var attendees: [Attendee]

@@ -52,18 +52,12 @@ struct DetailView: View {
         .navigationTitle(scrum.title)
         .toolbar {
             Button("Edit") {
-                isPresentingEditView = true
                 editingScrum = scrum
+                isPresentingEditView = true
             }
         }
         .sheet(isPresented: $isPresentingEditView) {
-            Text("PEnding")
-//            NavigationStack {
-//                DetailEditView(scrum: $editingScrum, saveEdits: { dailyScrum in
-//                    scrum = editingScrum
-//                })
-//                .navigationTitle(scrum.title)
-//            }
+            DetailEditView(scrum: editingScrum)
         }
     }
 }

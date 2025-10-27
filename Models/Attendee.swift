@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 @Model
-class Attendee: Identifiable {
+class Attendee {
     let id: UUID
     var name: String
     var scrum: DailyScrum?

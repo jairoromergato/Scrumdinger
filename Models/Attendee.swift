@@ -3,7 +3,7 @@ import SwiftData
 
 @Model
 class Attendee {
-    let id: UUID
+    var id: UUID
     var name: String
     var scrum: DailyScrum?
     

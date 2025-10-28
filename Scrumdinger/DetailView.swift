@@ -2,8 +2,9 @@ import SwiftUI
 
 struct DetailView: View {
     let scrum: DailyScrum
-    @State private var editingScrum: DailyScrum = .emptyScrum
+    @State private var editingScrum: DailyScrum?
     @State private var isPresentingEditView = false
+    
     var body: some View {
         List{
             Section(header: Text("Meeting Info")) {
@@ -56,8 +57,8 @@ struct DetailView: View {
                 isPresentingEditView = true
             }
         }
-        .sheet(isPresented: $isPresentingEditView) {
-            DetailEditView(scrum: editingScrum)
+        .sheet(item: $editingScrum) { scrum in
+            DetailEditView(scrum: scrum)
         }
     }
 }

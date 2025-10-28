@@ -4,91 +4,60 @@ import ThemeKit
 
 struct DetailEditView: View {
     // ENTRA opcional; no forces crear aquí
-    let scrum: DailyScrum?
+    @State var scrum: DailyScrum
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     
-    // Estado editable “suave”, independiente del modelo
     @State private var attendeeName = ""
-    @State private var title: String
-    @State private var lengthInMinutesAsDouble: Double
-    @State private var theme: Theme
     
-    // Referencia al modelo “real” una vez hay contexto
-    @State private var scrumRef: DailyScrum?
     private let isCreatingScrum: Bool
     
     init(scrum: DailyScrum?) {
-        self.scrum = scrum
+        self.scrum = scrum ?? .emptyScrum
         self.isCreatingScrum = (scrum == nil)
-        
-        // Carga valores iniciales desde el opcional si existe
-        _title = State(initialValue: scrum?.title ?? "")
-        _lengthInMinutesAsDouble = State(initialValue: scrum?.lengthInMinutesAsDouble ?? 5)
-        _theme = State(initialValue: scrum?.theme ?? .sky)
     }
     
     var body: some View {
         Form {
             Section("Información de reunion") {
-                TextField("Title", text: $title)
+                TextField("Title", text: $scrum.title)
                 HStack {
-                    Slider(value: $lengthInMinutesAsDouble, in: 5...50, step: 1) { Text("Length") }
-                        .accessibilityValue("\(Int(lengthInMinutesAsDouble)) minutes")
+                    Slider(value: $scrum.lengthInMinutesAsDouble, in: 5...50, step: 1) { Text("Length") }
+                        .accessibilityValue("\(Int(scrum.lengthInMinutesAsDouble)) minutes")
                     Spacer()
-                    Text("\(Int(lengthInMinutesAsDouble)) minutes")
+                    Text("\(Int(scrum.lengthInMinutesAsDouble)) minutes")
                         .accessibilityHidden(true)
                 }
-                ThemePicker(selection: $theme)
+                ThemePicker(selection: $scrum.theme)
             }
             
             Section("Asistentes") {
-                if let scrumRef {
-                    ForEach(scrumRef.attendees, id: \.id) { person in
-                        Text(person.name)
-                    }
-                    .onDelete { indices in
-                        for i in indices {
-                            let p = scrumRef.attendees[i]
-                            context.delete(p)
-                        }
-                        scrumRef.attendees.remove(atOffsets: indices)
-                    }
-                    
-                    HStack {
-                        TextField("Nuevo asistente", text: $attendeeName)
-                        Button {
-                            guard !attendeeName.isEmpty else { return }
-                            let person = Attendee(name: attendeeName)
-                            scrumRef.attendees.append(person) // insertar en la relación basta
-                            attendeeName = ""
-                        } label: {
-                            Image(systemName: "plus.circle.fill")
-                                .accessibilityLabel("Agregar asistentes")
-                        }
-                        .disabled(attendeeName.isEmpty)
-                        .animation(.spring, value: attendeeName.isEmpty)
-                    }
-                } else {
-                    // Mientras se crea el modelo
-                    Text("Preparando datos…")
-                        .foregroundStyle(.secondary)
+                ForEach(scrum.attendees, id: \.id) { person in
+                    Text(person.name)
                 }
-            }
-        }
-        .task {
-            // Aquí SÍ hay modelContext. Crea si venías en “crear nuevo”.
-            if isCreatingScrum, scrumRef == nil {
-                let new = DailyScrum(title: title,
-                                     attendees: [],
-                                     lengthInMinutes: Int(lengthInMinutesAsDouble),
-                                     theme: theme)
-                context.insert(new)
-                scrumRef = new
-            } else if scrumRef == nil {
-                // caso edición: fija la referencia al existente
-                scrumRef = scrum
+                .onDelete { indices in
+                    for i in indices {
+                        let p = scrum.attendees[i]
+                        context.delete(p)
+                    }
+                    scrum.attendees.remove(atOffsets: indices)
+                }
+                
+                HStack {
+                    TextField("Nuevo asistente", text: $attendeeName)
+                    Button {
+                        guard !attendeeName.isEmpty else { return }
+                        let person = Attendee(name: attendeeName)
+                        scrum.attendees.append(person) // insertar en la relación basta
+                        attendeeName = ""
+                    } label: {
+                        Image(systemName: "plus.circle.fill")
+                            .accessibilityLabel("Agregar asistentes")
+                    }
+                    .disabled(attendeeName.isEmpty)
+                    .animation(.spring, value: attendeeName.isEmpty)
+                }
             }
         }
         .toolbar {
@@ -100,20 +69,17 @@ struct DetailEditView: View {
                     saveEdits()
                     dismiss()
                 }
-                .disabled( scrumRef == nil)
             }
         }
     }
     
     private func saveEdits() {
-        guard let scrumRef else { return }
-        let id = scrumRef.id 
-        scrumRef.title = title
-        scrumRef.lengthInMinutesAsDouble = lengthInMinutesAsDouble
-        scrumRef.theme = theme
         do {
+            context.insert(scrum)
             try context.save()
-            
+            print("💛 saved")
+            let all = try? context.fetch(FetchDescriptor<DailyScrum>())
+            print("💛 now: \(all?.count ?? -1)")
         } catch {
             assertionFailure("Error guardando: \(error)")
         }

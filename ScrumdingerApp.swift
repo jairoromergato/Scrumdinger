@@ -5,7 +5,6 @@ import SwiftData
 struct ScrumdingerApp: App {
     @State var modelContext: ModelContext?
     
-    
     var body: some Scene {
         WindowGroup {
             Group {
@@ -18,56 +17,42 @@ struct ScrumdingerApp: App {
             }
             .task {
                 if modelContext == nil {
-                    await initModelContext()
+                    initModelContext()
                 }
             }
         }
     }
     
-    func initModelContext() async {
-        let container = try! ModelContainer(
-            for: DailyScrum.self,
-            configurations: .init(isStoredInMemoryOnly: true)
-        )
-        
-        modelContext = await container.mainContext
-        
-        
-        let scrums = (try? modelContext!.fetch(FetchDescriptor<DailyScrum>())) ?? []
-        
-        scrums.forEach {
-            print("🥰 \($0.title)")
-            print("🥰 \($0.attendees.c)")
+    @MainActor
+    func initModelContext() {
+        do {
+            let container = try ModelContainer(
+                for: DailyScrum.self, History.self, Attendee.self,
+                configurations: .init(isStoredInMemoryOnly: false)
+            )
+            
+            let context = ModelContext(container)
+            modelContext = context
+            
+            let all = try context.fetch(FetchDescriptor<DailyScrum>())
+            
+            if all.isEmpty {
+                print("💛 no daily scrums")
+            } else {
+                all.enumerated().forEach {
+                    print("💛 Scrum \($0): \($1.title)")
+                    if $1.attendees.isEmpty {
+                        print("\t💛 - No attendees")
+                    } else {
+                        print("\t💛 Attendees:")
+                        $1.attendees.forEach {
+                            print("\t\t💛 \($0.name)")
+                        }
+                    }
+                }
+            }
+        } catch {
+            print("💛 error \(error)")
         }
     }
 }
-
-
-/*
- 
- @MainActor
- struct SwiftDataModifier: ViewModifier {
- func body(content: Content) -> some View {
- content
- .modelContainer(Self.makeSharedContext())
- }
- 
- @MainActor
- static func makeSharedContext() -> ModelContainer {
- let container = try! ModelContainer(
- for: DailyScrum.self,
- configurations: .init(isStoredInMemoryOnly: true)
- )
- DailyScrum.sampleData.forEach { container.mainContext.insert($0) }
- return container
- }
- }
- 
- extension View {
- @MainActor
- func prepareForPreviews() -> some View {
- self.modifier(SwiftDataModifier())
- }
- }
- 
- */
